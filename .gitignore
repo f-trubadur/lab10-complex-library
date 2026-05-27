@@ -3,6 +3,7 @@
 
 build/
 *.o
+*.so
 
 docs/
 

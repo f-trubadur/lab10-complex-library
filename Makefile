@@ -1,3 +1,29 @@
-# TODO: Настроить Makefile с целями, например, clean, all, shared, 
-# app, run, syntax, analyze, sanitize, test,
-# docs-html, docs-pdf.
+CC = gcc
+CFLAGS = -Wall -Wextra -Wpedantic -fPIC
+LDFLAGS = -shared
+LIBM = -lm
+
+BUILD_DIR = build
+SRC_DIR = src
+INCLUDE_DIR = include
+
+TARGET = libcomplex.so
+TARGET_PATH = $(BUILD_DIR)/$(TARGET)
+
+OBJ = $(BUILD_DIR)/complex.o
+
+all: $(TARGET_PATH)
+
+$(BUILD_DIR):
+	mkdir -p $(BUILD_DIR)
+
+$(OBJ): $(SRC_DIR)/complex.c $(INCLUDE_DIR)/complex.h | $(BUILD_DIR)
+	$(CC) $(CFLAGS) -I$(INCLUDE_DIR) -c $< -o $@
+
+$(TARGET_PATH): $(OBJ)
+	$(CC) $(LDFLAGS) -o $@ $^ $(LIBM)
+
+clean:
+	rm -rf $(BUILD_DIR)
+
+.PHONY: all clean
