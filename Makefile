@@ -27,7 +27,10 @@ test-c: $(TARGET_PATH)
 	$(CC) -I$(INCLUDE_DIR) c-tests/test_complex.c -L$(BUILD_DIR) -lcomplex -lm -o $(BUILD_DIR)/test_c
 	LD_LIBRARY_PATH=$(BUILD_DIR) $(BUILD_DIR)/test_c
 
+test-py: $(TARGET_PATH)
+	LD_LIBRARY_PATH=$(BUILD_DIR) python3 python-tests/test_complex.py
+
 clean:
 	rm -rf $(BUILD_DIR)
 
-.PHONY: all test-c clean
+.PHONY: all test-c test-py clean
