@@ -43,7 +43,18 @@ sanitize: clean $(TARGET_PATH)
 	$(CC) $(CFLAGS) -I$(INCLUDE_DIR) $(TEST_C_DIR)/test_complex.c -L$(BUILD_DIR) -lcomplex -lm -o $(BUILD_DIR)/test_c
 	LD_LIBRARY_PATH=$(BUILD_DIR) $(BUILD_DIR)/test_c
 
-clean:
+docs:
+	doxygen Doxyfile
+	@echo "Documentation generated in docs/html/index.html"
+	@echo "Open with: xdg-open docs/html/index.html"
+
+docs-open: docs
+	xdg-open docs/html/index.html
+
+docs-clean:
+	rm -rf docs
+
+clean: docs-clean
 	rm -rf $(BUILD_DIR)
 
-.PHONY: all test-c test-py syntax analyze sanitize clean
+.PHONY: all test-c test-py syntax analyze sanitize docs docs-open docs-clean clean
