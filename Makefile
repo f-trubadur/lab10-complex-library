@@ -23,7 +23,11 @@ $(OBJ): $(SRC_DIR)/complex.c $(INCLUDE_DIR)/complex.h | $(BUILD_DIR)
 $(TARGET_PATH): $(OBJ)
 	$(CC) $(LDFLAGS) -o $@ $^ $(LIBM)
 
+test-c: $(TARGET_PATH)
+	$(CC) -I$(INCLUDE_DIR) c-tests/test_complex.c -L$(BUILD_DIR) -lcomplex -lm -o $(BUILD_DIR)/test_c
+	LD_LIBRARY_PATH=$(BUILD_DIR) $(BUILD_DIR)/test_c
+
 clean:
 	rm -rf $(BUILD_DIR)
 
-.PHONY: all clean
+.PHONY: all test-c clean
